@@ -18,7 +18,13 @@ import binascii
 import math
 import os
 import struct
+import sys
 import zlib
+
+# The grader runs `python3 -P -s /bot/main.py`: -P keeps the script's own
+# directory off sys.path, so a plain `import fontdata` fails there even
+# though it works locally. Put this file's directory first explicitly.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from fontdata import FONT
 
